@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Internal CRM dashboard — view, sort, and manage scored leads." />
+  <title>CRM Dashboard — Lead Scoring Engine</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    /* Dashboard-specific overrides */
+    .dashboard-header {
+      padding: 2rem 0 1.5rem;
+    }
+    .dashboard-header__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-glass);
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+    }
+    .lead-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .lead-email {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .lead-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .refresh-btn {
+      animation: none;
+    }
+    .refresh-btn--spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes fade-in-row {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .data-table tbody tr {
+      animation: fade-in-row 0.3s ease forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="/" class="navbar__brand">
+        <span class="navbar__brand-icon">⚡</span>
+        LeadScore
+      </a>
+      <ul class="navbar__links">
+        <li><a href="/" class="navbar__link">Contact</a></li>
+        <li><a href="/dashboard" class="navbar__link navbar__link--active">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Dashboard Header ────────────────────────────────── -->
+  <section class="dashboard-header">
+    <div class="container">
+      <div class="dashboard-header__row">
+        <div>
+          <h1>CRM <span class="gradient-text">Dashboard</span></h1>
+          <p class="mt-1">All leads ranked by probability to close. Hottest leads first.</p>
+        </div>
+        <button class="btn btn--ghost refresh-btn" id="refreshBtn" onclick="loadLeads()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          Refresh
+        </button>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid mt-3" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-card__label">Total Leads</div>
+          <div class="stat-card__value stat-card__value--indigo" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Hot Leads (≥85%)</div>
+          <div class="stat-card__value stat-card__value--emerald" id="statHot">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Avg Score</div>
+          <div class="stat-card__value stat-card__value--amber" id="statAvg">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Pending</div>
+          <div class="stat-card__value stat-card__value--rose" id="statPending">0</div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-bar mt-3">
+        <span class="search-bar__icon">🔍</span>
+        <input
+          type="text"
+          class="search-bar__input"
+          id="searchInput"
+          placeholder="Search by name, email, source…"
+          oninput="filterLeads()"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Leads Table ─────────────────────────────────────── -->
+  <section class="container" style="padding-bottom: 3rem;">
+    <div class="table-wrapper mt-2">
+      <table class="data-table" id="leadsTable">
+        <thead>
+          <tr>
+            <th>Lead</th>
+            <th>Origin</th>
+            <th>Source</th>
+            <th>Visits</th>
+            <th>Time on Site</th>
+            <th>Score</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="leadsBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <div class="empty-state__icon">📭</div>
+      <div class="empty-state__text">No leads yet. Submit the contact form to get started!</div>
+    </div>
+  </section>
+
+  <!-- ── Toast Container ─────────────────────────────────── -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>

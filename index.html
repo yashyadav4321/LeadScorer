@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Get in touch with us. We'll evaluate your inquiry and respond with a personalized plan." />
+  <title>Contact Us — Lead Scoring Engine</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="/" class="navbar__brand">
+        <span class="navbar__brand-icon">⚡</span>
+        LeadScore
+      </a>
+      <ul class="navbar__links">
+        <li><a href="/" class="navbar__link navbar__link--active">Contact</a></li>
+        <li><a href="/dashboard" class="navbar__link">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container container--narrow">
+      <h1>Let's <span class="gradient-text">Work Together</span></h1>
+      <p class="hero__subtitle">
+        Tell us about your project. We'll score your inquiry and get back to you lightning-fast.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Contact Form ────────────────────────────────────── -->
+  <section class="container container--narrow" style="padding-bottom: 4rem;">
+    <form id="contactForm" class="glass-card flex flex-col gap-2" style="padding: 2rem;">
+
+      <!-- Row: Name + Email -->
+      <div class="flex gap-2" style="flex-wrap: wrap;">
+        <div class="form-group" style="flex: 1; min-width: 220px;">
+          <label class="form-label" for="name">Full Name</label>
+          <input class="form-input" type="text" id="name" name="name" placeholder="John Doe" />
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 220px;">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="john@company.com" />
+        </div>
+      </div>
+
+      <!-- Row: Phone + Lead Origin -->
+      <div class="flex gap-2" style="flex-wrap: wrap;">
+        <div class="form-group" style="flex: 1; min-width: 220px;">
+          <label class="form-label" for="phone">Phone Number</label>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" />
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 220px;">
+          <label class="form-label" for="leadOrigin">How did you find us?</label>
+          <select class="form-select" id="leadOrigin" name="lead_origin" required>
+            <option value="" disabled selected>Select an option</option>
+            <option value="API">API Integration</option>
+            <option value="Landing Page Submission">Landing Page</option>
+            <option value="Lead Add Form">Lead Form</option>
+            <option value="Lead Import">Lead Import</option>
+            <option value="Quick Add Form">Quick Add</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row: Lead Source + Time Spent -->
+      <div class="flex gap-2" style="flex-wrap: wrap;">
+        <div class="form-group" style="flex: 1; min-width: 220px;">
+          <label class="form-label" for="leadSource">Where did you come from?</label>
+          <select class="form-select" id="leadSource" name="lead_source" required>
+            <option value="" disabled selected>Select a source</option>
+            <option value="Organic Search">Organic Search</option>
+            <option value="Direct Traffic">Direct Traffic</option>
+            <option value="Google">Google Ads</option>
+            <option value="Olark Chat">Live Chat</option>
+            <option value="Referral Sites">Referral</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Reference">Reference</option>
+            <option value="Welingak Website">Partner Website</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 220px;">
+          <label class="form-label" for="totalVisits">Times visited</label>
+          <input class="form-input" type="number" id="totalVisits" name="total_visits" placeholder="0" min="0"
+            value="0" />
+        </div>
+      </div>
+
+      <!-- Row: Time Spent -->
+      <div class="flex gap-2" style="flex-wrap: wrap;">
+        <div class="form-group" style="flex: 1; min-width: 220px;">
+          <label class="form-label" for="totalTimeSpent">Time spent on website (minutes)</label>
+          <input class="form-input" type="number" id="totalTimeSpent" name="total_time_spent" placeholder="0" min="0"
+            step="1" value="0" />
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group">
+        <label class="form-label" for="message">Tell us about your project</label>
+        <textarea class="form-textarea" id="message" name="message"
+          placeholder="Describe what you're looking for…"></textarea>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn--primary w-full mt-2" id="submitBtn">
+        <span id="submitText">Send Inquiry</span>
+        <div id="submitSpinner" class="spinner" style="display:none;"></div>
+      </button>
+
+      <p class="text-sm text-muted text-center mt-1">
+        Your information is scored instantly by our AI to ensure the fastest response.
+      </p>
+    </form>
+  </section>
+
+  <!-- ── Success Overlay ─────────────────────────────────── -->
+  <div id="successOverlay" class="success-overlay">
+    <div class="glass-card success-card">
+      <div class="success-card__icon">🎯</div>
+      <h2>Inquiry Received!</h2>
+      <p class="mt-1" style="color: var(--text-secondary);">Your match score is</p>
+      <div id="scoreDisplay" class="success-card__score gradient-text">—%</div>
+      <p class="text-sm text-muted mt-1" id="scoreMessage">We'll be in touch soon.</p>
+      <button class="btn btn--ghost mt-3" onclick="closeOverlay()">Submit Another</button>
+    </div>
+  </div>
+
+  <!-- ── Toast Container ─────────────────────────────────── -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
