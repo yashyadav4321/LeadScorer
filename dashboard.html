@@ -77,14 +77,19 @@
           <h1>CRM <span class="gradient-text">Dashboard</span></h1>
           <p class="mt-1">All leads ranked by probability to close. Hottest leads first.</p>
         </div>
-        <button class="btn btn--ghost refresh-btn" id="refreshBtn" onclick="loadLeads()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
-          Refresh
-        </button>
+        <div style="display:flex; gap: 0.75rem; align-items:center;">
+          <button class="btn btn--ghost refresh-btn" id="refreshBtn" onclick="loadLeads()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            Refresh
+          </button>
+          <button class="btn btn--ghost" id="deleteAllBtn" onclick="deleteAllLeads()" style="color: #f87171; border-color: #f87171;">
+            🗑️ Delete All
+          </button>
+        </div>
       </div>
 
       <!-- Stats Grid -->

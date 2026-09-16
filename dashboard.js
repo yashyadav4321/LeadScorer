@@ -150,6 +150,31 @@ async function updateStatus(leadId, newStatus) {
 }
 
 
+// ── Delete All Leads ─────────────────────────────────────────
+async function deleteAllLeads() {
+  if (!confirm('⚠️ Are you sure you want to delete ALL leads? This cannot be undone.')) return;
+
+  const btn = document.getElementById('deleteAllBtn');
+  btn.disabled = true;
+  btn.textContent = 'Deleting…';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/leads`, { method: 'DELETE' });
+    if (!res.ok) throw new Error('Failed to delete leads');
+    const data = await res.json();
+    showToast(data.message, 'success');
+    allLeads = [];
+    updateStats();
+    renderLeads([]);
+  } catch (err) {
+    showToast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🗑️ Delete All';
+  }
+}
+
+
 // ── Search / Filter ─────────────────────────────────────────
 function filterLeads() {
   const query = searchInput.value.toLowerCase().trim();
