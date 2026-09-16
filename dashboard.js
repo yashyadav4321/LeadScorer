@@ -3,7 +3,7 @@
  * Fetches leads from GET /api/leads, renders a sorted table, handles status updates.
  */
 
-const API_BASE = window.location.origin;
+const API_BASE = "https://lead-scorer-backend-5d4y.onrender.com";
 
 // ── State ───────────────────────────────────────────────────
 let allLeads = [];
