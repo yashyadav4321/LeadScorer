@@ -22,9 +22,25 @@
       <ul class="navbar__links">
         <li><a href="/" class="navbar__link navbar__link--active">Contact</a></li>
         <li><a href="dashboard.html" class="navbar__link">Dashboard</a></li>
+        <li><a href="guide.html" class="navbar__link">Project Guide</a></li>
       </ul>
     </div>
   </nav>
+
+  <!-- ── Quick-Start Reviewer Strip ──────────────────────── -->
+  <div class="quickstart-strip-wrap">
+    <div id="quickstart-strip" class="quickstart-strip" role="region" aria-label="Quick start guide">
+      <div class="quickstart-text">
+        <span class="quickstart-badge">Quick Start</span>
+        <span>Reviewing this project? Submit an inquiry below to test live ML lead scoring, check rankings on the <strong>Dashboard</strong>, or open the <strong>Project Guide</strong> for context &amp; model metrics.</span>
+      </div>
+      <div class="quickstart-actions">
+        <a class="qs-link" href="guide.html">Project Guide</a>
+        <a class="qs-link" href="https://lead-scorer-backend-5d4y.onrender.com/docs" target="_blank" rel="noopener noreferrer">API Docs (/docs)</a>
+        <button id="qs-dismiss-btn" type="button" class="qs-dismiss" aria-label="Dismiss quick start banner" title="Dismiss">&times;</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ── Hero ────────────────────────────────────────────── -->
   <section class="hero">
@@ -138,6 +154,20 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <script src="app.js"></script>
+  <script>
+    (function () {
+      const strip = document.getElementById('quickstart-strip');
+      const dismissBtn = document.getElementById('qs-dismiss-btn');
+      if (!strip || !dismissBtn) return;
+      if (sessionStorage.getItem('leadscore_qs_dismissed') === '1') {
+        strip.classList.add('hidden');
+      }
+      dismissBtn.addEventListener('click', function () {
+        strip.classList.add('hidden');
+        sessionStorage.setItem('leadscore_qs_dismissed', '1');
+      });
+    })();
+  </script>
 </body>
 
 </html>

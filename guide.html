@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Project context, architecture overview, verified model benchmarks, API reference, and user guide for the Lead Scoring Engine." />
+  <title>Project Guide — Lead Scoring Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__brand">
+        <span class="navbar__brand-icon">⚡</span>
+        LeadScore
+      </a>
+      <ul class="navbar__links">
+        <li><a href="index.html" class="navbar__link">Contact</a></li>
+        <li><a href="dashboard.html" class="navbar__link">Dashboard</a></li>
+        <li><a href="guide.html" class="navbar__link navbar__link--active">Project Guide</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Header ──────────────────────────────────────────── -->
+  <section class="hero" style="padding: 2.5rem 0 1.75rem; text-align: left;">
+    <div class="container">
+      <h1>Context &amp; <span class="gradient-text">Project Guide</span></h1>
+      <p class="mt-1" style="max-width: 680px;">
+        Everything a reviewer or teammate needs to understand why this Lead Scoring Engine exists, how to test it in seconds, how the ML pipeline performs, and what each feature represents.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Guide Cards ─────────────────────────────────────── -->
+  <main class="container guide-stack">
+
+    <!-- Card 1: Executive Summary -->
+    <article class="glass-card guide-card">
+      <div class="guide-card-header">
+        <h2>Executive Summary</h2>
+        <span class="guide-audience">For HR &amp; Non-Technical Reviewers</span>
+      </div>
+
+      <div class="exec-grid">
+        <div class="exec-box">
+          <h3>Problem</h3>
+          <p>Sales teams waste time chasing low-intent inquiries while high-converting leads wait too long for a follow-up.</p>
+        </div>
+        <div class="exec-box">
+          <h3>Solution</h3>
+          <p>An automated ML lead-scoring web app that scores every contact-form inquiry in real time, ranks leads on a CRM dashboard, and triggers high-value alerts.</p>
+        </div>
+        <div class="exec-box proof">
+          <h3>Key Proof Point</h3>
+          <p>Trained on <strong>9,240</strong> historical leads (<strong>3,561</strong> converted, <strong>38.54%</strong> baseline rate), the deployed Logistic Regression pipeline achieves <strong>0.8159 ROC-AUC</strong> and <strong>76.62% accuracy</strong> on the <strong>1,848</strong>-lead held-out test set.</p>
+        </div>
+      </div>
+
+      <div class="steps-box">
+        <h3>How to Test in 10 Seconds</h3>
+        <ol class="steps-list">
+          <li>Open the <strong>Contact</strong> page, select a <strong>Lead Origin</strong> and <strong>Lead Source</strong>, enter visits &amp; time on site, and click <strong>Send Inquiry</strong> to receive an instant conversion probability score.</li>
+          <li>Switch to the <strong>Dashboard</strong> page to see the lead ranked highest-score first, check the KPI summary cards (Total, Hot ≥ 85%, Avg Score, Pending), and search or filter rows.</li>
+          <li>Change any lead's <strong>Status</strong> dropdown (<code>Pending</code> → <code>Contacted</code> / <code>Qualified</code> / <code>Won</code> / <code>Lost</code>) to persist updates straight to the database.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Card 2: Technical Architecture & Benchmarks -->
+    <article class="glass-card guide-card">
+      <div class="guide-card-header">
+        <h2>Technical Architecture &amp; Model Benchmarks</h2>
+        <span class="guide-audience">For Developers &amp; ML Reviewers</span>
+      </div>
+
+      <div class="arch-flow" aria-label="End-to-end architecture pipeline">
+        <div class="arch-step">
+          <div class="step-kicker">01 • Input</div>
+          <div class="step-name">Contact Form</div>
+          <div class="step-detail">Lead contact info plus 4 acquisition &amp; engagement signals</div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-step">
+          <div class="step-kicker">02 • Preprocess</div>
+          <div class="step-name">ColumnTransformer</div>
+          <div class="step-detail">Median imputation + scaling (num), constant fill + OHE (cat)</div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-step">
+          <div class="step-kicker">03 • Model</div>
+          <div class="step-name">Scikit-Learn Pipeline</div>
+          <div class="step-detail">LogisticRegression(max_iter=1000) serialized with joblib</div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-step">
+          <div class="step-kicker">04 • API &amp; DB</div>
+          <div class="step-name">FastAPI + SQLAlchemy</div>
+          <div class="step-detail">REST endpoints persisting leads to PostgreSQL / SQLite</div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">→</div>
+        <div class="arch-step">
+          <div class="step-kicker">05 • UI &amp; Alerts</div>
+          <div class="step-name">CRM + SMTP Alerts</div>
+          <div class="step-detail">Vanilla JS dashboard and automatic alerts at ≥ 85% score</div>
+        </div>
+      </div>
+
+      <div class="guide-subhead">Verified Model Performance (LogisticRegression Pipeline)</div>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Evaluation</th>
+              <th>Accuracy</th>
+              <th>ROC-AUC</th>
+              <th>PR-AUC</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="deployed-row">
+              <td>80/20 Holdout Test (n = 1,848)<span class="deployed-pill">Deployed</span></td>
+              <td class="mono-cell">76.62%</td>
+              <td class="mono-cell">0.8159</td>
+              <td class="mono-cell">0.7637</td>
+              <td class="mono-cell">0.7605</td>
+              <td class="mono-cell">0.6086</td>
+              <td class="mono-cell">0.6762</td>
+            </tr>
+            <tr>
+              <td>5-Fold Stratified CV (mean)</td>
+              <td class="mono-cell">76.86%</td>
+              <td class="mono-cell">0.8071</td>
+              <td class="mono-cell">0.7371</td>
+              <td class="mono-cell">—</td>
+              <td class="mono-cell">—</td>
+              <td class="mono-cell">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="baseline-note">Dataset: 9,240 rows (7,392 train / 1,848 test, random_state=42) | Positive class (Converted=1): 38.54% | Random ROC-AUC: 0.5000</div>
+
+      <div class="guide-subhead">Score Tier Mapping &amp; Alerting</div>
+      <div class="tier-summary-grid">
+        <div class="tier-summary-item cold">
+          <span class="tier-dot cold"></span>
+          <div>
+            <strong>&lt; 50% — Cold Lead</strong>
+            <span>Lower conversion likelihood. Queue for standard follow-up or automated nurture.</span>
+          </div>
+        </div>
+        <div class="tier-summary-item warm">
+          <span class="tier-dot warm"></span>
+          <div>
+            <strong>50%–84.9% — Warm Lead</strong>
+            <span>Moderate-to-good fit. Review inquiry promptly from the CRM dashboard.</span>
+          </div>
+        </div>
+        <div class="tier-summary-item hot">
+          <span class="tier-dot hot"></span>
+          <div>
+            <strong>≥ 85% — Hot Lead (Alert)</strong>
+            <span>Top match. Triggers <code>send_high_value_alert()</code> via SMTP (or console banner fallback).</span>
+          </div>
+        </div>
+      </div>
+      <p class="guide-note">
+        <strong>Threshold &amp; calibration note:</strong> The alert threshold defaults to <code>ALERT_THRESHOLD=85.0</code> and can be changed via environment variable. Scores come directly from <code>model.predict_proba(input_df)[0][1] * 100</code>.
+      </p>
+
+      <div class="guide-subhead">REST API Endpoints</div>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Method &amp; Path</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-cell">POST /api/score-lead</td>
+              <td>Scores a new inquiry, saves it to the database, and triggers a high-value alert if score ≥ threshold.</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">GET /api/leads</td>
+              <td>Returns up to the top 20 scored leads ordered by descending probability.</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">PATCH /api/leads/{lead_id}/status</td>
+              <td>Updates a lead's CRM status (<code>Pending</code>, <code>Contacted</code>, <code>Qualified</code>, <code>Won</code>, <code>Lost</code>).</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">DELETE /api/leads</td>
+              <td>Deletes all stored leads from the database (used by the dashboard's Delete All action).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="guide-links">
+        <a id="guide-docs-link" class="guide-link-btn primary" href="https://lead-scorer-backend-5d4y.onrender.com/docs" target="_blank" rel="noopener noreferrer">Interactive Swagger UI (/docs)</a>
+        <a class="guide-link-btn" href="index.html">Open Contact Form</a>
+        <a class="guide-link-btn" href="dashboard.html">Open CRM Dashboard</a>
+      </div>
+    </article>
+
+    <!-- Card 3: Collapsible Feature Dictionary -->
+    <details class="glass-card feature-dict-details">
+      <summary>
+        <div>
+          <h2 style="margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary);">Feature Dictionary &amp; Data Schema</h2>
+          <span style="font-size: 0.85rem; color: var(--text-secondary);">4 model input features • 2 preprocessing groups • CRM metadata fields</span>
+        </div>
+        <span class="guide-audience">Expand / Collapse</span>
+      </summary>
+      <div class="feature-dict-body">
+        <div class="group-desc-grid">
+          <div class="group-desc-item">
+            <strong>Acquisition Channels (2 Categorical)</strong>
+            <p>Captures where a lead entered the funnel (<code>Lead Origin</code>) and the referring channel (<code>Lead Source</code>). Missing values are filled with <code>"missing"</code> and one-hot encoded with <code>handle_unknown="ignore"</code>.</p>
+          </div>
+          <div class="group-desc-item">
+            <strong>Website Engagement (2 Numeric)</strong>
+            <p>Measures repeat visit frequency (<code>TotalVisits</code>) and session duration (<code>Total Time Spent on Website</code>). Missing values use median imputation followed by <code>StandardScaler</code>.</p>
+          </div>
+        </div>
+
+        <div class="guide-subhead">Model Input Features</div>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Feature Name</th>
+                <th>API Field</th>
+                <th>Group</th>
+                <th>Preprocessing</th>
+                <th>Dataset Profile (n = 9,240)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">Lead Origin</td>
+                <td class="mono-cell">lead_origin</td>
+                <td>Acquisition</td>
+                <td>Fill <code>"missing"</code> → OneHotEncoder</td>
+                <td>5 categories • 0 missing</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">Lead Source</td>
+                <td class="mono-cell">lead_source</td>
+                <td>Acquisition</td>
+                <td>Fill <code>"missing"</code> → OneHotEncoder</td>
+                <td>21 categories • 36 missing</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">TotalVisits</td>
+                <td class="mono-cell">total_visits</td>
+                <td>Engagement</td>
+                <td>Median Imputer → StandardScaler</td>
+                <td class="mono-cell">0 – 251 (median 3) • 137 missing</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">Total Time Spent on Website</td>
+                <td class="mono-cell">total_time_spent</td>
+                <td>Engagement</td>
+                <td>Median Imputer → StandardScaler</td>
+                <td class="mono-cell">0 – 2,272s (median 248s) • 0 missing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guide-subhead">Stored CRM &amp; Contact Metadata</div>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Type</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono-cell">id</td><td class="mono-cell">int (PK)</td><td>Auto-incremented lead identifier</td></tr>
+              <tr><td class="mono-cell">name, email, phone, message</td><td class="mono-cell">nullable text</td><td>Contact details stored for sales outreach (not fed into the ML model)</td></tr>
+              <tr><td class="mono-cell">score</td><td class="mono-cell">float</td><td>Predicted conversion probability percentage (0–100)</td></tr>
+              <tr><td class="mono-cell">status</td><td class="mono-cell">string</td><td>CRM pipeline state (default <code>Pending</code>)</td></tr>
+              <tr><td class="mono-cell">created_at</td><td class="mono-cell">datetime (UTC)</td><td>Timestamp when the inquiry was scored and saved</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="guide-note">
+          <strong>Units note:</strong> In the training dataset (<code>Lead Scoring.csv</code>), <code>Total Time Spent on Website</code> is recorded in <strong>seconds</strong> (range <code>0–2,272</code>, median <code>248s</code>). The Contact Form currently labels that field in minutes — keep this in mind when testing high/low scores.
+        </p>
+      </div>
+    </details>
+
+  </main>
+
+</body>
+
+</html>
