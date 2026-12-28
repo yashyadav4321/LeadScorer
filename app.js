@@ -6,13 +6,13 @@
 const API_BASE = "https://lead-scorer-backend-5d4y.onrender.com";
 
 // ── DOM refs ────────────────────────────────────────────────
-const form           = document.getElementById('contactForm');
-const submitBtn      = document.getElementById('submitBtn');
-const submitText     = document.getElementById('submitText');
-const submitSpinner  = document.getElementById('submitSpinner');
+const form = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
+const submitText = document.getElementById('submitText');
+const submitSpinner = document.getElementById('submitSpinner');
 const successOverlay = document.getElementById('successOverlay');
-const scoreDisplay   = document.getElementById('scoreDisplay');
-const scoreMessage   = document.getElementById('scoreMessage');
+const scoreDisplay = document.getElementById('scoreDisplay');
+const scoreMessage = document.getElementById('scoreMessage');
 const toastContainer = document.getElementById('toastContainer');
 
 
@@ -22,14 +22,14 @@ form.addEventListener('submit', async (e) => {
 
   // Gather values
   const payload = {
-    name:             document.getElementById('name').value.trim() || null,
-    email:            document.getElementById('email').value.trim() || null,
-    phone:            document.getElementById('phone').value.trim() || null,
-    message:          document.getElementById('message').value.trim() || null,
-    lead_origin:      document.getElementById('leadOrigin').value,
-    lead_source:      document.getElementById('leadSource').value,
-    total_visits:     parseFloat(document.getElementById('totalVisits').value) || 0,
-    total_time_spent: parseFloat(document.getElementById('totalTimeSpent').value) || 0,
+    name: document.getElementById('name').value.trim() || null,
+    email: document.getElementById('email').value.trim() || null,
+    phone: document.getElementById('phone').value.trim() || null,
+    message: document.getElementById('message').value.trim() || null,
+    lead_origin: document.getElementById('leadOrigin').value,
+    lead_source: document.getElementById('leadSource').value,
+    total_visits: parseFloat(document.getElementById('totalVisits').value) || 0,
+    total_time_spent: Math.round((parseFloat(document.getElementById('totalTimeSpent').value) || 0) * 60),
   };
 
   // Validate required fields
@@ -107,12 +107,12 @@ successOverlay.addEventListener('click', (e) => {
 // ── Loading State ───────────────────────────────────────────
 function setLoading(loading) {
   submitBtn.classList.toggle('btn--loading', loading);
-  submitText.style.display   = loading ? 'none' : 'inline';
+  submitText.style.display = loading ? 'none' : 'inline';
   submitSpinner.style.display = loading ? 'block' : 'none';
 }
 
 
-// ── Toast Notifications ─────────────────────────────────────
+// ── Toast Notifications ───────────────────────────────────
 function showToast(message, type = 'info') {
   const toast = document.createElement('div');
   toast.className = `toast toast--${type}`;

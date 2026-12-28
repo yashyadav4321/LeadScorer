@@ -301,7 +301,7 @@
         </div>
 
         <p class="guide-note">
-          <strong>Units note:</strong> In the training dataset (<code>Lead Scoring.csv</code>), <code>Total Time Spent on Website</code> is recorded in <strong>seconds</strong> (range <code>0–2,272</code>, median <code>248s</code>), matching the Contact Form, CRM Dashboard, and alert emails.
+          <strong>Units note:</strong> In the training dataset (<code>Lead Scoring.csv</code>), <code>Total Time Spent on Website</code> is recorded in <strong>seconds</strong> (range <code>0–2,272</code>, median <code>248s</code>). The Contact Form accepts input in <strong>minutes</strong> and automatically converts it to seconds (<code>× 60</code>) before calling the API, keeping the ML model, CRM Dashboard, and alert emails consistent.
         </p>
       </div>
     </details>
